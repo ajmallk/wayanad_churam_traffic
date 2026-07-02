@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+/* ==========================================================================
+   CHURAM LIVE — GLOBAL DESIGN SYSTEM (EXACT IMAGE MATCH)
+   ========================================================================== */
+
+:root {
+  /* Background Colors */
+  --bg-main: #141414;
+  --bg-card: #1c1c1c;
+  --bg-card-lighter: #242424;
+  
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  
+  /* Accent Colors */
+  --accent-green: #68d391;
+  --accent-green-bg: rgba(104, 211, 145, 0.1);
+  --accent-red: #e53e3e;
+  --accent-red-bg: rgba(229, 62, 62, 0.1);
+  --accent-salmon: #f5a6a6;
+  --accent-salmon-bg: rgba(245, 166, 166, 0.15);
+  
+  /* Borders */
+  --border-color: #2d2d2d;
+  --border-radius-sm: 6px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 16px;
+  
+  /* Typography */
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Space Mono', monospace; /* For numbers/HPB tags */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Common Card Style */
+.dashboard-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: 1rem;
+}
+
+/* Typography Utilities */
+.text-green { color: var(--accent-green); }
+.text-red { color: var(--accent-red); }
+.text-muted { color: var(--text-secondary); }
+.font-mono { font-family: var(--font-mono); }

@@ -1,0 +1,272 @@
+/* ==========================================================================
+   MAP COMPONENT — Enhanced with Custom Markers
+   ========================================================================== */
+
+/* ---------- Map Container ---------- */
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 450px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+  transition: box-shadow var(--transition-base);
+}
+
+.map-container:hover {
+  box-shadow: var(--shadow-lg), 0 0 30px var(--accent-glow);
+}
+
+.google-map {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Loading Skeleton ---------- */
+.map-container__loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+}
+
+/* Show skeleton before map tiles load (managed by map load events) */
+.map-container__skeleton {
+  width: 60%;
+  height: 20px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 25%,
+    rgba(255, 255, 255, 0.05) 50%,
+    var(--bg-secondary) 75%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ---------- Hairpin Bend Markers ---------- */
+.hairpin-marker {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.hairpin-marker:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 16px var(--accent-glow-strong);
+}
+
+.hairpin-marker--active {
+  transform: scale(1.3);
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 0 20px var(--accent-glow-strong);
+}
+
+.hairpin-marker__number {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+/* Pulse ring on active marker */
+.hairpin-marker__pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-light);
+  animation: pulseRing 1.5s ease-out infinite;
+}
+
+/* Blocked Marker Styles */
+.hairpin-marker--blocked {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.8);
+  animation: pulseBlocked 1.5s infinite;
+}
+
+@keyframes pulseBlocked {
+  0% { transform: scale(1.1); box-shadow: 0 0 10px rgba(220, 38, 38, 0.5); }
+  50% { transform: scale(1.3); box-shadow: 0 0 25px rgba(220, 38, 38, 1); }
+  100% { transform: scale(1.1); box-shadow: 0 0 10px rgba(220, 38, 38, 0.5); }
+}
+
+.hairpin-marker__blockage-icon {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #fff;
+  color: #dc2626;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Difficult Section Marker */
+.difficult-section-marker {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  animation: pulseWarning 2s infinite;
+}
+
+@keyframes pulseWarning {
+  0% { box-shadow: 0 0 5px rgba(245, 158, 11, 0.4); }
+  50% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.8); }
+  100% { box-shadow: 0 0 5px rgba(245, 158, 11, 0.4); }
+}
+
+/* ---------- Landmark Markers ---------- */
+.landmark-marker {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.landmark-marker:hover {
+  transform: scale(1.15);
+}
+
+.landmark-marker--start {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.landmark-marker--end {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Info Window Styling ---------- */
+.info-window {
+  padding: 0.25rem;
+  min-width: 140px;
+}
+
+.info-window__title {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.info-window__detail {
+  font-size: 0.8rem;
+  color: #374151;
+  margin: 0.15rem 0;
+  line-height: 1.4;
+}
+
+.info-window__detail--muted {
+  color: #9ca3af;
+  font-size: 0.72rem;
+}
+
+/* ---------- Map Error State ---------- */
+.map-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
+  min-height: 450px;
+  background: var(--bg-card);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.map-error__icon {
+  color: #ef4444;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+
+.map-error h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.map-error p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.map-error code {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .map-container {
+    height: 55vh;
+    min-height: 350px;
+    border-radius: var(--radius-md);
+  }
+
+  .hairpin-marker {
+    width: 26px;
+    height: 26px;
+  }
+
+  .hairpin-marker__number {
+    font-size: 0.65rem;
+  }
+
+  .landmark-marker {
+    width: 28px;
+    height: 28px;
+  }
+
+  .map-error {
+    height: 55vh;
+    min-height: 350px;
+  }
+}

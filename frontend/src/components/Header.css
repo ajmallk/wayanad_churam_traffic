@@ -1,0 +1,169 @@
+/* ==========================================================================
+   HEADER — Glassmorphic Fixed Navbar
+   ========================================================================== */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+
+  /* Glassmorphism */
+  background: rgba(10, 15, 26, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+
+  transition: background var(--transition-base), box-shadow var(--transition-base);
+}
+
+/* More opaque when scrolled */
+.header--scrolled {
+  background: rgba(10, 15, 26, 0.92);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  border-bottom-color: var(--accent-glow);
+}
+
+/* ---------- Branding (Left) ---------- */
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header__icon {
+  width: 32px;
+  height: 32px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.header__brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.header__title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+.header__subtitle {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ---------- Live Indicator (Center) ---------- */
+.header__live {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.header__live-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  display: inline-block;
+}
+
+/* Pulsing ring around live dot */
+.header__live-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.6);
+  transform: translate(-50%, -50%);
+  animation: pulseRing 1.5s ease-out infinite;
+}
+
+.header__live-text {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ef4444;
+  letter-spacing: 2px;
+}
+
+/* ---------- Date & Time (Right) ---------- */
+.header__datetime {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.header__time {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.header__date {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .header {
+    padding: 0 1rem;
+  }
+
+  .header__title {
+    font-size: 0.95rem;
+  }
+
+  .header__subtitle {
+    display: none;
+  }
+
+  .header__live {
+    padding: 0.25rem 0.6rem;
+  }
+
+  .header__live-text {
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+  }
+
+  .header__datetime {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header__title {
+    font-size: 0.85rem;
+  }
+}

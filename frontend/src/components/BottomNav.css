@@ -1,0 +1,62 @@
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 1rem;
+  z-index: 1000;
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.bottom-nav__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.bottom-nav__label {
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* Active State */
+.bottom-nav__item.active {
+  color: var(--text-primary);
+  background-color: var(--bg-card-lighter);
+}
+
+.bottom-nav__item.active.bottom-nav__item:nth-child(3) {
+  /* Weather tab active has a green circle background in image */
+  background-color: #276749; /* Darker green */
+}
+
+@media (max-width: 768px) {
+  .bottom-nav {
+    height: 70px;
+  }
+  
+  .bottom-nav__item {
+    width: 60px;
+    height: 60px;
+  }
+}

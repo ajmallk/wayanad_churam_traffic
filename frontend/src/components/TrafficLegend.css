@@ -1,0 +1,109 @@
+/* ==========================================================================
+   TRAFFIC LEGEND — Floating Glassmorphic Panel
+   ========================================================================== */
+
+.traffic-legend {
+  padding: 1.25rem;
+  width: 220px;
+}
+
+.traffic-legend__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.traffic-legend__icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ---------- Legend List ---------- */
+.traffic-legend__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.traffic-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Color Dot with pulse animation */
+.traffic-legend__dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--dot-color);
+}
+
+.traffic-legend__dot-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--dot-color);
+  animation: pulse 2s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+/* Labels */
+.traffic-legend__label-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.traffic-legend__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.traffic-legend__desc {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .traffic-legend {
+    width: 180px;
+    padding: 1rem;
+  }
+
+  .traffic-legend__title {
+    font-size: 0.78rem;
+  }
+
+  .traffic-legend__label {
+    font-size: 0.75rem;
+  }
+
+  .traffic-legend__desc {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .traffic-legend {
+    width: 150px;
+    padding: 0.75rem;
+  }
+}

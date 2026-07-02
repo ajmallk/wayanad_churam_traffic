@@ -1,0 +1,339 @@
+.status-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ---------- Top Split Section ---------- */
+.status-hero {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.5rem;
+  height: 400px;
+}
+
+/* Left Panel */
+.status-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: var(--bg-card);
+}
+
+.status-panel__badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  margin-bottom: 1.5rem;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}
+.live-dot-red {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-salmon);
+  box-shadow: 0 0 8px var(--accent-salmon);
+}
+
+.status-panel__title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.status-panel__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  max-width: 80%;
+}
+
+/* Right Panel (Map) */
+.map-panel {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-panel__badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  background-color: rgba(20, 20, 20, 0.8);
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.map-panel__container {
+  flex: 1;
+  width: 100%;
+}
+
+/* Fix MapComponent to fill container */
+.map-panel__container .map-container {
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}
+
+.expand-btn {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 10;
+  background-color: var(--accent-green);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Middle Section ---------- */
+.status-middle {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Hairpin Bends Grid */
+.hpb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.hpb-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.hpb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.hpb-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+}
+
+.hpb-card__label {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.hpb-card__status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hpb-card__value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Weather Alert Card */
+.weather-alert-card {
+  background: linear-gradient(180deg, #2a1515 0%, #1a1010 100%);
+  border: 1px solid #3d1c1c;
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-alert__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.weather-alert__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-salmon);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.weather-alert__temp {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.weather-alert__heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.weather-alert__detail {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: rgba(255,255,255,0.05);
+  padding: 0.75rem;
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.weather-alert__detail svg {
+  color: var(--text-secondary);
+}
+
+.weather-alert__btn {
+  background-color: #c98b8b;
+  color: #381b1b;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.weather-alert__link {
+  color: var(--accent-salmon);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: center;
+  text-decoration: underline;
+  margin-top: auto;
+}
+
+/* ---------- Action Buttons ---------- */
+.action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.action-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: var(--border-radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+}
+
+.action-btn--secondary {
+  background-color: var(--bg-card-lighter);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.action-btn--danger {
+  background-color: #991b1b;
+  color: #fff;
+}
+
+.simulate-btn {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  border-radius: 4px;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.simulate-btn:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.hpb-card--blocked {
+  border-color: rgba(220, 38, 38, 0.5);
+  background: linear-gradient(145deg, rgba(220, 38, 38, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+  0% { border-color: rgba(220, 38, 38, 0.3); }
+  50% { border-color: rgba(220, 38, 38, 1); }
+  100% { border-color: rgba(220, 38, 38, 0.3); }
+}
+
+.text-danger {
+  color: #dc2626;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .status-hero {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .map-panel {
+    height: 300px;
+  }
+  .status-middle {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .hpb-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .action-buttons {
+    grid-template-columns: 1fr;
+  }
+}

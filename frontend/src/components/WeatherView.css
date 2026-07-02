@@ -1,0 +1,306 @@
+.weather-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.section-header .section-title {
+  margin-bottom: 0;
+}
+
+/* ---------- Weather Stats Grid ---------- */
+.weather-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.weather-card__header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.weather-card__location {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.weather-card__temp-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.weather-card__temp {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.weather-card__condition {
+  background-color: rgba(255,255,255,0.05);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.weather-card__details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.weather-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+.weather-card__val {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ---------- Visibility Forecast ---------- */
+.forecast-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.forecast-item {
+  position: relative;
+  padding: 1rem;
+}
+
+.forecast-item--active {
+  border-color: rgba(104, 211, 145, 0.3);
+  background-color: rgba(104, 211, 145, 0.05);
+}
+
+.active-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--accent-green);
+  color: #000;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+.progress-bar {
+  height: 4px;
+  background-color: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  position: relative;
+}
+
+.progress-bar--green::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 80%;
+  background-color: var(--accent-green);
+  border-radius: 2px;
+}
+.progress-bar--red::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 30%;
+  background-color: var(--accent-red);
+  border-radius: 2px;
+}
+.progress-bar--salmon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 60%;
+  background-color: var(--accent-salmon);
+  border-radius: 2px;
+}
+
+/* ---------- Active Road Alerts ---------- */
+.alert-count-badge {
+  background-color: var(--accent-red);
+  color: #fff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.alert-card {
+  display: flex;
+  gap: 1.5rem;
+  border-left: 2px solid transparent;
+}
+
+.alert-card--critical {
+  border-left-color: var(--accent-salmon);
+}
+.alert-card--warning {
+  border-left-color: var(--accent-green);
+}
+
+.alert-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: rgba(245, 166, 166, 0.1);
+  color: var(--accent-salmon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.alert-icon--green {
+  background-color: rgba(104, 211, 145, 0.1);
+  color: var(--accent-green);
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.alert-card-header h4 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.alert-content p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.alert-tags {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.alert-tags span {
+  background-color: rgba(255,255,255,0.05);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+}
+
+/* ---------- Ghat Driving Tips ---------- */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.tip-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+}
+
+.tip-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.tip-card span {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* ---------- Footer Banner ---------- */
+.footer-banner {
+  margin-top: 1rem;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(30,30,30,0.5) 0%, rgba(10,10,10,1) 100%);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.footer-banner__dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent-green);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-green);
+}
+
+.footer-banner__text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .tips-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .weather-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .forecast-timeline {
+    grid-template-columns: 1fr;
+  }
+  .tips-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
